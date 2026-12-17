@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hospital Analytics</title>
+<meta name="description" content="Live 3D digital twin of a multi-storey hospital: chillers, power, medical gas, water, operating theatres, isolation rooms and cold chain. Demo data.">
+<meta name="theme-color" content="#0a1326">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="side" id="side">
+  <div class="logo"><span>AZNO TECHNOLOGIES</span><small>Hospital Analytics</small></div>
+  <nav class="nav" id="nav">
+    <a href="#twin" class="on"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Digital twin<span class="k">1</span></a>
+    <a href="#critical"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-11a4 4 0 017-2.6A4 4 0 0119 10c0 6.5-7 11-7 11z"/></svg>Critical rooms<span class="k">2</span></a>
+    <a href="#cold"><svg viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7L4 17"/></svg>Cold chain<span class="k">3</span></a>
+    <a href="#plant"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4c2 3 2 5 0 8s-2 5 0 8"/></svg>Chilled water plant<span class="k">4</span></a>
+    <a href="#power"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>Power, gas and water<span class="k">5</span></a>
+    <a href="#energy"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Energy and carbon<span class="k">6</span></a>
+    <a href="#alarms"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Alarms and work orders<span class="k">7</span></a>
+    <a href="#whatif"><svg viewBox="0 0 24 24"><path d="M4 18l6-6 4 4 6-8"/><path d="M14 8h6v6"/></svg>What-if savings<span class="k">8</span></a>
+    <a href="#register"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Asset register<span class="k">9</span></a>
+  </nav>
+  <div class="side-foot"><button type="button" id="pres-open"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4"/></svg>Presenter<span class="k">?</span></button></div>
+</aside>
+<div class="main">
+  <header class="top">
+    <button type="button" class="menu-btn" id="menu" aria-label="Open menu">☰</button>
+    <div class="site"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-2 8 2v16M9 21v-5h6v5M12 7v4M10 9h4"/></svg><b>Hospital Analytics</b><em>Demo hospital · B3 to L7</em></div>
+    <div class="top-r">
+      <div class="seg sm" id="region" role="group" aria-label="Region and currency"><button type="button" data-r="UAE" class="on"><span class="lf">UAE · </span>AED</button><button type="button" data-r="IN"><span class="lf">India · </span>₹</button></div>
+      <span class="demo">Demo data</span>
+      <span class="clock" id="clock">--:--</span>
+      <button type="button" class="bell" id="bell" aria-label="Open alarms"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/></svg><i id="bell-n">0</i></button>
+    </div>
+  </header>
+  <main class="page">
+    <section class="head" id="twin">
+      <div><h1>Hospital digital twin</h1><p>Every chiller, pump, panel, theatre and fridge in one live 3D model. Click a floor, then any device.</p></div>
+      <div class="mat"><span><b>✓</b> Live shadow · Level 2</span><span class="l3"><b>◐</b> Remote control · Level 3 demo</span></div>
+    </section>
+    <section class="kpis" id="kpis"></section>
+    <section class="twin" id="twinbox">
+      <div class="card viewer" id="viewer">
+        <div id="stage" tabindex="0" aria-label="3D model of the hospital. Drag to orbit, scroll to zoom, click a floor or device."></div>
+        <div id="tags"></div>
+        <div class="tip" id="tip" hidden></div>
+        <div class="rail" id="rail"></div>
+        <div class="ov ov-tl"><div class="seg" id="views"></div><div class="seg" id="rooms" hidden></div></div>
+        <div class="ov ov-tr"><div class="seg" id="modes"></div><div class="seg" id="quality"></div><div class="seg" id="tools"><button type="button" id="photo" class="ph-btn">◎ Photo</button><button type="button" id="fs">⤢ Full screen</button></div></div>
+        <div class="ov ov-bl"><div class="legend" id="legend"></div></div>
+        <div class="ov ov-br"><div class="hint" id="hint">Drag to orbit · right-drag to pan · scroll to zoom</div><div class="refine" id="refine" hidden></div></div>
+        <div class="toast" id="toast" hidden></div>
+        <div class="selchip" id="selchip" hidden></div>
+        <div class="sheet" id="sheet" hidden><div class="sh-h"><b id="sh-t"></b><button type="button" id="sh-x" aria-label="Close menu">✕</button></div><div class="sh-b" id="sh-b"></div></div>
+        <div class="dock" id="dock"><button type="button" data-s="levels"><i id="dk-dot"></i><span id="dk-l">Building</span><b>▴</b></button><button type="button" data-s="goto"><span>Go to</span><b>▴</b></button><button type="button" data-s="show"><span id="dk-m">Realistic</span><b>▴</b></button><button type="button" class="dk-ic" id="dk-fs" aria-label="Full screen">⤢</button></div>
+        <div class="loader" id="loader"><div><b>Building the hospital in 3D…</b><span id="load-step">Preparing materials</span></div></div>
+      </div>
+      <aside class="card insp" aria-live="polite"><div class="insp-body" id="insp"></div></aside>
+    </section>
+    <section class="card sec-card" id="critical"><div class="card-h"><h2>Critical rooms</h2><span class="r" id="crit-sum"></span></div><div class="scroll"><table class="tbl" id="crit-t"></table></div></section>
+    <div class="two">
+      <section class="card sec-card" id="cold"><div class="card-h"><h2>Cold chain</h2><span class="r" id="cold-sum"></span></div><div class="cc" id="cold-g"></div></section>
+      <section class="card sec-card" id="plant"><div class="card-h"><h2>Chilled water plant</h2><span class="r" id="plant-sum"></span></div><div class="pad" id="plant-g"></div></section>
+    </div>
+    <section class="card sec-card" id="power"><div class="card-h"><h2>Power, medical gas and water</h2><span class="r">Essential services readiness</span></div><div class="pw" id="power-g"></div></section>
+    <div class="two">
+      <section class="card sec-card" id="energy"><div class="card-h"><h2>Load today, by system</h2><span class="r" id="peak-note"></span></div><div class="pad"><div class="lg" id="prof-lg"></div><div class="fig" id="prof"></div></div></section>
+      <section class="card sec-card"><div class="card-h"><h2>Load by floor now</h2><span class="r">from AZNO smart meters on each SMDB</span></div><div class="pad" id="floors"></div></section>
+    </div>
+    <section class="card sec-card" id="alarms"><div class="card-h"><h2>Alarms and work orders</h2><span class="r" id="al-count"></span></div><div id="alarm-l"></div></section>
+    <section class="card sec-card" id="whatif"><div class="card-h"><h2>What-if: savings you could make</h2><span class="r">Monthly, 30 days · approximate</span></div><div class="wi" id="wi"></div></section>
+    <section class="card sec-card" id="register"><div class="card-h"><h2>Asset register</h2><span class="r">BIM-style data behind every 3D object · click a row to find it</span></div><div class="pad reg-f"><select id="reg-l" aria-label="Filter by level"></select><input id="reg-q" type="search" placeholder="Search assets" aria-label="Search assets"><span id="reg-n"></span></div><div class="scroll reg-wrap"><table class="tbl reg"><thead><tr><th>ID</th><th>Asset</th><th>Make and model</th><th>Rating</th><th>Level</th><th>System</th><th>Health</th><th>Status</th></tr></thead><tbody id="reg"></tbody></table></div></section>
+    <section class="card sec-card"><div class="card-h"><h2>How this twin works</h2><span class="r">Connect → Model → Analyse → Act</span></div>
+      <div class="how"><div><b>1 · Connect</b><p>AZNO smart meters on every SMDB, BMS points from chillers and AHUs, and AZNO vibration sensors on pumps stream to Azure IoT Hub over 4G.</p></div><div><b>2 · Model</b><p>Every device is a 3D object with its register data and its links: what feeds it and what it feeds. That connection map shows what else a fault affects.</p></div><div><b>3 · Analyse</b><p>Each device is compared with its own normal. Clinical limits (theatre pressure, isolation pressure, fridge temperature) raise alarms in seconds.</p></div><div><b>4 · Act</b><p>Alarms become work orders. With BMS write access, the same buttons change setpoints and switch equipment (Level 3).</p></div></div>
+      <div class="pad legend-src"><span><i class="src B">B</i> From BMS</span><span><i class="src M">M</i> Metered by AZNO meter</span><span><i class="src S">S</i> AZNO sensor (simulated)</span><span><i class="src E">E</i> Estimated by the twin</span><span><i class="src D">D</i> Register data</span></div>
+    </section>
+    <p class="foot">A made-up hospital for demonstration. Every reading is simulated in your browser from realistic hospital loads. Tariffs and grid carbon factors are approximate demo values.</p>
+  </main>
+</div>
+</div>
+<div class="pres" id="pres" hidden><div class="card-h"><h3>Presenter</h3><button type="button" class="btn" id="pres-x">Close</button></div><div class="pb"><h5>Speed</h5><div class="ctl" id="p-speed"></div><h5>Jump to</h5><div class="ctl" id="p-jump"></div><h5>Faults (toggle on or off)</h5><div class="ctl" id="p-faults"></div><h5>Demo</h5><div class="ctl"><button type="button" class="btn" id="p-reset">Reset demo</button></div></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
